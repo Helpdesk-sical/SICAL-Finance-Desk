@@ -218,9 +218,9 @@ const DEF_COLS=[
  {key:'status',label:'Payment Status',type:'select',opts:STATUS},
  {key:'remarks',label:'Remarks',type:'text'}];
 const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
-let creds=ld('sical_cred',{u:'SICAL CFS',p:'SICAL$DEC26'});
+let creds={u:'SICAL CFS',p:'SICAL$DEC26'};
 const ALLM=['dash','entry','upload','admin'];
-let users=ld('sical_users',[{u:creds.u,p:creds.p,menus:ALLM.slice()}]);
+let users=ld('sical_users_v2',[{u:creds.u,p:creds.p,menus:ALLM.slice()}]);
 let cur=null;
 let cols=ld('sical_cols',DEF_COLS);
 let rows=ld('sical_rows',[]);
@@ -351,7 +351,7 @@ function usersHTML(){
  '<div class="card" style="max-width:560px"><h3>Create user</h3><label for="nu">User name</label><input id="nu"><label for="npw">Password</label><input id="npw" type="password"><label>Screens this user can open</label><div>'+chk('new',['dash'])+'</div><div class="err" id="cerr"></div><button class="btn" id="mk" style="margin-top:8px">Create user</button><p class="note">Prototype only. Users are kept in this browser, not on a server.</p></div>'}
 function usersBind(){
  const hasAdmin=l=>l.some(x=>x.menus.includes('admin'));
- const save=()=>sv('sical_users',users);
+ const save=()=>sv('sical_users_v2',users);
  const err=m=>{$('#aerr').textContent=m};
  document.querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{const i=+b.dataset.rp,v=$('#np'+i).value;
   if(v.length<6){err('Enter a new password of at least 6 characters.');return}
